@@ -19,17 +19,23 @@
 				}
 								var MAIN_AJAX_URL = '/?ajax=1';
 				var ROOT = 'https://www.gameslol.net/';
-				function ajax(task,post,callback){var xhttp=window.XMLHttpRequest?new XMLHttpRequest():new ActiveXObject("Microsoft.XMLHTTP");xhttp.onreadystatechange=function(){if(xhttp.readyState==4&&xhttp.status==200){callback(xhttp.responseText);}}
-	xhttp.open("POST",MAIN_AJAX_URL,true);xhttp.setRequestHeader("Content-type","application/x-www-form-urlencoded");xhttp.send('task='+task+post);}
-								function windowWidth(){
-					if( typeof( window.innerWidth ) == 'number' ) {
-					    return window.innerWidth;
-					  } else if( document.documentElement && ( document.documentElement.clientWidth || document.documentElement.clientHeight ) ) {
-					    return document.documentElement.offsetWidth;
-					  } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-					    return document.body.offsetWidth;
-					  }
-				}
+				function ajax(task, post, callback){
+    const body = 'task=' + encodeURIComponent(task) + post;
+    
+    fetch(MAIN_AJAX_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: body
+    })
+    .then(response => {
+        if (!response.ok) throw new Error('Network response was not ok');
+        return response.text();
+    })
+    .then(data => callback(data))
+    .catch(err => console.error(err));
+}
 				function windowHeight() {
 				  if( typeof( window.innerWidth ) == 'number' ) {
 				    return window.innerHeight;
